@@ -21,14 +21,14 @@ categories:
 
 A standard post has an intro section (no header), and then the "Notable Additions", "New Contributors", "Meeting", and sometimes "Screenshots" sections
 
-In the intro section it's good to mention any major news about Servo. I try to start it off with the number of PRs merged. I find this out via `git log --since="Tue Feb 3 22:45:35 IST 2015" | grep "auto merge" | wc -l`, where the `since` is the commit date of the last TWiS post (be sure to copy the whole date from `git log`, including the timezone -- some of us live in the future and you might end up missing a day).
+In the intro section it's good to mention any major news about Servo. I try to start it off with the number of PRs merged. I find this out via `git log --since="Tue Feb 3 22:45:35 IST 2015" | grep "Auto merge" | wc -l`, where the `since` is the commit date of the last TWiS post (be sure to copy the whole date from `git log`, including the timezone -- some of us live in the future and you might end up missing a day).
 
-For the notable contributions, I scroll through [Pulse](https://github.com/servo/servo/pulse) and [the lsit of recently closed PRs](https://github.com/servo/servo/pulls?q=is%3Apr+is%3Aclosed). Note that bors sometimes closes PRs instead of letting them get marked as merged, so Pulse will miss these altogether.
+For the notable contributions, I scroll through [Pulse](https://github.com/servo/servo/pulse) and [the list of recently closed PRs](https://github.com/servo/servo/pulls?q=is%3Apr+is%3Aclosed). Note that bors sometimes closes PRs instead of letting them get marked as merged, so Pulse will miss these altogether.
 
 For new contributors, I use (adjusted for the date of the last twis):
 
 ```
-git log --since="Thu Mar 12 01:01:01 IST 2015" | grep "auto merge" | grep -v "\(jdm\/\|Ms2ger\/\|servo\/servo\|glennw\/\|metajack\/\|larsbergstrom\/\|Manishearth\/\|mbrubeck\/\|pcwalton\/\|kmcallister\/\|saneyuki\/\|nnethercote\/\|Adenilson\/\|frewsxcv\/\|ChrisParis\)"
+git log --since="Thu Mar 12 01:01:01 IST 2015" | grep "Auto merge" | grep -v "\(jdm\/\|Ms2ger\/\|servo\/servo\|glennw\/\|metajack\/\|larsbergstrom\/\|Manishearth\/\|mbrubeck\/\|pcwalton\/\|kmcallister\/\|saneyuki\/\|nnethercote\/\|Adenilson\/\|frewsxcv\/\|ChrisParis\)"
 ```
 
 followed by going through the list of usernames, making sure that none have already been mentioned in a TWiS (`grep -r username` in the blog repo), and checking that this is their first contribution (`git log | grep -C 5 username` on Servo master).
